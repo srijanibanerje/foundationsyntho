@@ -1,0 +1,28 @@
+import 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
+import { z } from 'zod';
+
+const app = express();
+app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173' }));
+app.use(express.json({ limit: '1mb' }));
+
+const schemas = {
+  contact: z.object({ fullName:z.string().min(2), email:z.string().email(), mobile:z.string().min(7), subject:z.string().min(2), message:z.string().min(5) }),
+  volunteers: z.object({ fullName:z.string().min(2), email:z.string().email(), mobile:z.string().min(7), city:z.string().min(1), state:z.string().min(1), interest:z.string().min(1), skills:z.string().optional(), reason:z.string().min(5) }),
+  'donation-enquiries': z.object({ fullName:z.string().min(2), email:z.string().email(), mobile:z.string().min(7), amount:z.string().min(1), purpose:z.string().min(1), message:z.string().optional() })
+};
+
+// Replace this development handler with Supabase/PostgreSQL persistence and notification logic before launch.
+app.post('/api/:type', async (req,res) => {
+  const schema = schemas[req.params.type];
+  if (!schema) return res.status(404).json({ error:'Unknown form endpoint' });
+  const parsed = schema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error:'Please check the submitted fields.', details:parsed.error.flatten() });
+  // Deliberately do not store personal data in memory or pretend a donation has been paid.
+  console.log(`Validated ${req.params.type} submission received at ${new Date().toISOString()}`);
+  return res.status(202).json({ message:'Form validated by the API, but not saved yet. Connect a database and notification provider to complete submission handling.' });
+});
+app.get('/api/health', (_req,res)=>res.json({status:'ok'}));
+const port = process.env.PORT || 4000;
+app.listen(port,()=>console.log(`Synthosphere Foundation API listening on ${port}`));
