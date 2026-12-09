@@ -25,6 +25,11 @@ import {
 import pic1 from "../src/Images/pic1.jpeg";
 import pic2 from "../src/Images/pic2.jpeg";
 import logo from "../src/Images/logo.png";
+import initiative from "../src/Images/initiative.png";
+import impact from "../src/Images/impact.png";
+import about from "../src/Images/about.png";
+import gallery from "../src/Images/gallery.png";
+import involve from "../src/Images/involed.png";
 const IMG = {
   hero: pic2,
   // children: 'https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=1000&q=85',
@@ -239,13 +244,41 @@ function Footer() {
     </footer>
   );
 }
-function PageIntro({ eyebrow, title, subtitle }) {
+// function PageIntro({ eyebrow, title, subtitle }) {
+//   return (
+//     <section className="page-intro">
+//       <div className="container">
+//         <span className="eyebrow">{eyebrow || "SYNTHOSPHERE FOUNDATION"}</span>
+//         <h1>{title}</h1>
+//         {subtitle && <p>{subtitle}</p>}
+//       </div>
+//     </section>
+//   );
+// }
+function PageIntro({ eyebrow, title, subtitle, backgroundImage }) {
   return (
-    <section className="page-intro">
+    <section
+      className="page-intro"
+      style={
+        backgroundImage
+          ? {
+              backgroundImage: `
+                
+                url(${backgroundImage})
+              `,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              backgroundRepeat: "no-repeat",
+            }
+          : {}
+      }
+    >
       <div className="container">
-        <span className="eyebrow">{eyebrow || "SYNTHOSPHERE FOUNDATION"}</span>
-        <h1>{title}</h1>
-        {subtitle && <p>{subtitle}</p>}
+        <span className="eyebrow">
+          {eyebrow || "SYNTHOSPHERE FOUNDATION"}
+        </span>
+        <h1 className="text-white">{title}</h1>
+        {/* {subtitle && <p>{subtitle}</p>} */}
       </div>
     </section>
   );
@@ -542,6 +575,7 @@ function About() {
       <PageIntro
         title="About Synthosphere Foundation"
         subtitle="A Commitment to Humanity. A Vision for a Better Society."
+        backgroundImage={about}
       />
       <section className="section">
         <div className="container narrow">
@@ -661,7 +695,11 @@ function Initiatives() {
       <PageIntro
         title="Our Initiatives. Our Commitment. Our Responsibility."
         subtitle="Synthosphere Foundation focuses on five major objectives to support individuals, families and communities."
+        backgroundImage={initiative}
       />
+      <div>
+      {/* <img src={initiative} alt="Initiative placeholder" width="auto" style={{ borderRadius: "20px" , }} /> */}
+      </div>
       <section className="section">
         <div className="container initiative-list">
           {initiatives.map((i, index) => (
@@ -774,6 +812,8 @@ function Impact() {
       <PageIntro
         title="Every Small Action Can Create a Bigger Impact."
         subtitle="We believe that the true measure of our work lies in the positive difference made in people's lives. Through our initiatives, we aim to contribute towards a society where everyone has access to opportunities, care and support."
+      
+          backgroundImage={impact}
       />
       <section className="section">
         <div className="container">
@@ -839,6 +879,8 @@ function Gallery() {
       <PageIntro
         title="Moments of Humanity. Stories of Change."
         subtitle="Explore the moments, activities and community initiatives that represent our commitment towards social welfare."
+      
+        backgroundImage={gallery}
       />
       <section className="section">
         <div className="container">
@@ -1010,6 +1052,8 @@ function GetInvolved() {
       <PageIntro
         title="Your Support Can Make a Difference."
         subtitle="Building a better society is a collective responsibility. Whether you contribute your time, knowledge, resources or financial support, every meaningful contribution can help create positive change."
+      
+        backgroundImage={involve}
       />
       <section className="section">
         <div className="container">
