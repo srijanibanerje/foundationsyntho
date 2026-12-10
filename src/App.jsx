@@ -30,6 +30,7 @@ import impact from "../src/Images/impact.png";
 import about from "../src/Images/about.png";
 import gallery from "../src/Images/gallery.png";
 import involve from "../src/Images/involed.png";
+import contact from "../src/Images/contact.png";
 const IMG = {
   hero: pic2,
   // children: 'https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=1000&q=85',
@@ -1203,6 +1204,7 @@ function Contact() {
       <PageIntro
         title="Let's Connect. Let's Create Change Together."
         subtitle="Have a question, want to collaborate, or interested in supporting our mission? We would love to hear from you."
+      backgroundImage={contact}
       />
       <section className="section">
         <div className="container contact-layout">
