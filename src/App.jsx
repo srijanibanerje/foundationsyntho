@@ -274,10 +274,8 @@ function PageIntro({ eyebrow, title, subtitle, backgroundImage }) {
       }
     >
       <div className="container">
-        <span className="eyebrow">
-          {eyebrow || "SYNTHOSPHERE FOUNDATION"}
-        </span>
-        <h1 className="text-white">{title}</h1>
+        {/* <span className="eyebrow">{eyebrow || "SYNTHOSPHERE FOUNDATION"} </span> */}
+       <h1 className="text-white mt-5">{title}</h1>
         {/* {subtitle && <p>{subtitle}</p>} */}
       </div>
     </section>
